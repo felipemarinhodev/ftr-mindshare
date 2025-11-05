@@ -1,11 +1,12 @@
-import "reflect-metadata";
 import { ApolloServer } from "@apollo/server";
 import { expressMiddleware } from "@as-integrations/express5";
-import express from "express";
-import { AuthResolver } from "./resolvers/auth.resolver";
-import { buildSchema } from "type-graphql";
-import { UserResolver } from "./resolvers/user.resolver";
 import "dotenv/config";
+import express from "express";
+import "reflect-metadata";
+import { buildSchema } from "type-graphql";
+import { buildContext } from "./graphql/context";
+import { AuthResolver } from "./resolvers/auth.resolver";
+import { UserResolver } from "./resolvers/user.resolver";
 
 async function bootstrap() {
   const app = express();
@@ -23,7 +24,11 @@ async function bootstrap() {
   await server.start();
 
   app.use(express.json());
-  app.use("/graphql", express.json(), expressMiddleware(server));
+  app.use(
+    "/graphql",
+    express.json(),
+    expressMiddleware(server, { context: buildContext })
+  );
 
   app.listen(
     {
