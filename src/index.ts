@@ -1,28 +1,34 @@
 import { ApolloServer } from "@apollo/server";
-import { startStandaloneServer } from "@apollo/server/standalone";
-
-const typeDefs = `
-  type Query {
-    helloWorld: String
-  }
-  `;
+import { expressMiddleware } from "@as-integrations/express5";
+import express from "express";
+import { buildSchema } from "graphql";
 
 async function bootstrap() {
-  const server = new ApolloServer({
-    typeDefs,
-    resolvers: {
-      Query: {
-        helloWorld: () => {
-          return "Hello World!";
-        },
-      },
-    },
+  const app = express();
+
+  const schema = await buildSchema({
+    resolvers: [],
+    validate: false,
+    emitSchemaFile: "./schema.graphql",
   });
 
-  const { url } = await startStandaloneServer(server, {
-    listen: { port: 4000 },
+  const server = new ApolloServer({
+    schema,
   });
-  console.log(`Server is running at ${url}`);
+
+  await server.start();
+
+  app.use(express.json());
+  app.use("/graphql", express.json(), expressMiddleware(server));
+
+  app.listen(
+    {
+      port: 4000,
+    },
+    () => {
+      console.log("Server is running on http://localhost:4000");
+    }
+  );
 }
 
 bootstrap();
