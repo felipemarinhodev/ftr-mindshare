@@ -1,15 +1,15 @@
-import { User } from "@prisma/client";
+import { User } from "../../prisma/generated/client";
 import { prismaClient } from "../../prisma/prisma";
 import { RegisterInput } from "../dtos/input/auth.input";
 import { hashPassword } from "../utils/hash";
 import { signJwt } from "../utils/jwt";
 
 export class AuthService {
-  async register ({ email, password, name }: RegisterInput) {
+  async register({ email, password, name }: RegisterInput) {
     const existingUser = await prismaClient.user.findUnique({
-      where: { email}
+      where: { email },
     });
-
+    console.log(existingUser);
     if (existingUser) {
       throw new Error("User with this email already exists.");
     }
@@ -19,8 +19,8 @@ export class AuthService {
       data: {
         name,
         email,
-        password: hash
-      }
+        password: hash,
+      },
     });
     return this.generateToken(user);
   }

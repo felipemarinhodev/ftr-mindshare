@@ -5,13 +5,13 @@ import { AuthService } from "../services/auth.service";
 
 @Resolver()
 export class AuthResolver {
-  constructor(private readonly authService: AuthService) {}
+  private authService = new AuthService();
 
   @Mutation(() => RegisterOutput)
   async register(
     @Arg("data", () => RegisterInput) data: RegisterInput
   ): Promise<RegisterOutput> {
     // Implement your registration logic here
-    return this.authService.register(data);
+    return await this.authService.register(data);
   }
 }
