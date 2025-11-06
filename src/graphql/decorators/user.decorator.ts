@@ -5,8 +5,8 @@ import { prismaClient } from "../../../prisma/prisma";
 
 export const GqlUser = () => {
   return createParameterDecorator(
-    async ({ context }: ResolverData<GraphqlContext>): Promise<User | null> => {
-      if (!context || !context.user) return null;
+    async ({ context }: ResolverData<GraphqlContext>): Promise<User> => {
+      if (!context || !context.user) throw new Error("User not found");
 
       try {
         const user = await prismaClient.user.findUnique({

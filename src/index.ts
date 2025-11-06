@@ -7,12 +7,13 @@ import { buildSchema } from "type-graphql";
 import { buildContext } from "./graphql/context";
 import { AuthResolver } from "./resolvers/auth.resolver";
 import { UserResolver } from "./resolvers/user.resolver";
+import { IdeaResolver } from "./resolvers/ideia.resolver";
 
 async function bootstrap() {
   const app = express();
 
   const schema = await buildSchema({
-    resolvers: [AuthResolver, UserResolver],
+    resolvers: [AuthResolver, UserResolver, IdeaResolver],
     validate: false,
     emitSchemaFile: "./schema.graphql",
   });
