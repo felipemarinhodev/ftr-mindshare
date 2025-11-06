@@ -35,4 +35,7 @@ export class IdeaService {
       },
     });
   }
+  async findById(id: string) {
+    return prismaClient.idea.findUnique({ where: { id } });
+  }
 }

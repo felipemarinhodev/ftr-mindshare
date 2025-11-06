@@ -189,7 +189,9 @@ export type UserWhereInput = {
   password?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  Ideia?: Prisma.IdeaListRelationFilter
+  Idea?: Prisma.IdeaListRelationFilter
+  Vote?: Prisma.VoteListRelationFilter
+  Comment?: Prisma.CommentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -199,7 +201,9 @@ export type UserOrderByWithRelationInput = {
   password?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  Ideia?: Prisma.IdeaOrderByRelationAggregateInput
+  Idea?: Prisma.IdeaOrderByRelationAggregateInput
+  Vote?: Prisma.VoteOrderByRelationAggregateInput
+  Comment?: Prisma.CommentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -212,7 +216,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   password?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  Ideia?: Prisma.IdeaListRelationFilter
+  Idea?: Prisma.IdeaListRelationFilter
+  Vote?: Prisma.VoteListRelationFilter
+  Comment?: Prisma.CommentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -246,7 +252,9 @@ export type UserCreateInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  Ideia?: Prisma.IdeaCreateNestedManyWithoutAuthorInput
+  Idea?: Prisma.IdeaCreateNestedManyWithoutAuthorInput
+  Vote?: Prisma.VoteCreateNestedManyWithoutUserInput
+  Comment?: Prisma.CommentCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -256,7 +264,9 @@ export type UserUncheckedCreateInput = {
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  Ideia?: Prisma.IdeaUncheckedCreateNestedManyWithoutAuthorInput
+  Idea?: Prisma.IdeaUncheckedCreateNestedManyWithoutAuthorInput
+  Vote?: Prisma.VoteUncheckedCreateNestedManyWithoutUserInput
+  Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUpdateInput = {
@@ -266,7 +276,9 @@ export type UserUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Ideia?: Prisma.IdeaUpdateManyWithoutAuthorNestedInput
+  Idea?: Prisma.IdeaUpdateManyWithoutAuthorNestedInput
+  Vote?: Prisma.VoteUpdateManyWithoutUserNestedInput
+  Comment?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -276,7 +288,9 @@ export type UserUncheckedUpdateInput = {
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  Ideia?: Prisma.IdeaUncheckedUpdateManyWithoutAuthorNestedInput
+  Idea?: Prisma.IdeaUncheckedUpdateManyWithoutAuthorNestedInput
+  Vote?: Prisma.VoteUncheckedUpdateManyWithoutUserNestedInput
+  Comment?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -350,70 +364,226 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
-export type UserCreateNestedOneWithoutIdeiaInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutIdeiaInput, Prisma.UserUncheckedCreateWithoutIdeiaInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdeiaInput
+export type UserCreateNestedOneWithoutIdeaInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdeaInput, Prisma.UserUncheckedCreateWithoutIdeaInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdeaInput
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserUpdateOneRequiredWithoutIdeiaNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutIdeiaInput, Prisma.UserUncheckedCreateWithoutIdeiaInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdeiaInput
-  upsert?: Prisma.UserUpsertWithoutIdeiaInput
+export type UserUpdateOneRequiredWithoutIdeaNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutIdeaInput, Prisma.UserUncheckedCreateWithoutIdeaInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutIdeaInput
+  upsert?: Prisma.UserUpsertWithoutIdeaInput
   connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdeiaInput, Prisma.UserUpdateWithoutIdeiaInput>, Prisma.UserUncheckedUpdateWithoutIdeiaInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutIdeaInput, Prisma.UserUpdateWithoutIdeaInput>, Prisma.UserUncheckedUpdateWithoutIdeaInput>
 }
 
-export type UserCreateWithoutIdeiaInput = {
+export type UserCreateNestedOneWithoutVoteInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVoteInput, Prisma.UserUncheckedCreateWithoutVoteInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVoteInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutVoteNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutVoteInput, Prisma.UserUncheckedCreateWithoutVoteInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutVoteInput
+  upsert?: Prisma.UserUpsertWithoutVoteInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutVoteInput, Prisma.UserUpdateWithoutVoteInput>, Prisma.UserUncheckedUpdateWithoutVoteInput>
+}
+
+export type UserCreateNestedOneWithoutCommentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommentInput, Prisma.UserUncheckedCreateWithoutCommentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCommentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCommentInput, Prisma.UserUncheckedCreateWithoutCommentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommentInput
+  upsert?: Prisma.UserUpsertWithoutCommentInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCommentInput, Prisma.UserUpdateWithoutCommentInput>, Prisma.UserUncheckedUpdateWithoutCommentInput>
+}
+
+export type UserCreateWithoutIdeaInput = {
   id?: string
   name: string
   email: string
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  Vote?: Prisma.VoteCreateNestedManyWithoutUserInput
+  Comment?: Prisma.CommentCreateNestedManyWithoutAuthorInput
 }
 
-export type UserUncheckedCreateWithoutIdeiaInput = {
+export type UserUncheckedCreateWithoutIdeaInput = {
   id?: string
   name: string
   email: string
   password?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  Vote?: Prisma.VoteUncheckedCreateNestedManyWithoutUserInput
+  Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
 }
 
-export type UserCreateOrConnectWithoutIdeiaInput = {
+export type UserCreateOrConnectWithoutIdeaInput = {
   where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutIdeiaInput, Prisma.UserUncheckedCreateWithoutIdeiaInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdeaInput, Prisma.UserUncheckedCreateWithoutIdeaInput>
 }
 
-export type UserUpsertWithoutIdeiaInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutIdeiaInput, Prisma.UserUncheckedUpdateWithoutIdeiaInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutIdeiaInput, Prisma.UserUncheckedCreateWithoutIdeiaInput>
+export type UserUpsertWithoutIdeaInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutIdeaInput, Prisma.UserUncheckedUpdateWithoutIdeaInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutIdeaInput, Prisma.UserUncheckedCreateWithoutIdeaInput>
   where?: Prisma.UserWhereInput
 }
 
-export type UserUpdateToOneWithWhereWithoutIdeiaInput = {
+export type UserUpdateToOneWithWhereWithoutIdeaInput = {
   where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutIdeiaInput, Prisma.UserUncheckedUpdateWithoutIdeiaInput>
+  data: Prisma.XOR<Prisma.UserUpdateWithoutIdeaInput, Prisma.UserUncheckedUpdateWithoutIdeaInput>
 }
 
-export type UserUpdateWithoutIdeiaInput = {
+export type UserUpdateWithoutIdeaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Vote?: Prisma.VoteUpdateManyWithoutUserNestedInput
+  Comment?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
 }
 
-export type UserUncheckedUpdateWithoutIdeiaInput = {
+export type UserUncheckedUpdateWithoutIdeaInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Vote?: Prisma.VoteUncheckedUpdateManyWithoutUserNestedInput
+  Comment?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateWithoutVoteInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Idea?: Prisma.IdeaCreateNestedManyWithoutAuthorInput
+  Comment?: Prisma.CommentCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutVoteInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Idea?: Prisma.IdeaUncheckedCreateNestedManyWithoutAuthorInput
+  Comment?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutVoteInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutVoteInput, Prisma.UserUncheckedCreateWithoutVoteInput>
+}
+
+export type UserUpsertWithoutVoteInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutVoteInput, Prisma.UserUncheckedUpdateWithoutVoteInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutVoteInput, Prisma.UserUncheckedCreateWithoutVoteInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutVoteInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutVoteInput, Prisma.UserUncheckedUpdateWithoutVoteInput>
+}
+
+export type UserUpdateWithoutVoteInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Idea?: Prisma.IdeaUpdateManyWithoutAuthorNestedInput
+  Comment?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutVoteInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Idea?: Prisma.IdeaUncheckedUpdateManyWithoutAuthorNestedInput
+  Comment?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateWithoutCommentInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Idea?: Prisma.IdeaCreateNestedManyWithoutAuthorInput
+  Vote?: Prisma.VoteCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCommentInput = {
+  id?: string
+  name: string
+  email: string
+  password?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  Idea?: Prisma.IdeaUncheckedCreateNestedManyWithoutAuthorInput
+  Vote?: Prisma.VoteUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCommentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommentInput, Prisma.UserUncheckedCreateWithoutCommentInput>
+}
+
+export type UserUpsertWithoutCommentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCommentInput, Prisma.UserUncheckedUpdateWithoutCommentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCommentInput, Prisma.UserUncheckedCreateWithoutCommentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCommentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCommentInput, Prisma.UserUncheckedUpdateWithoutCommentInput>
+}
+
+export type UserUpdateWithoutCommentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Idea?: Prisma.IdeaUpdateManyWithoutAuthorNestedInput
+  Vote?: Prisma.VoteUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCommentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Idea?: Prisma.IdeaUncheckedUpdateManyWithoutAuthorNestedInput
+  Vote?: Prisma.VoteUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -422,11 +592,15 @@ export type UserUncheckedUpdateWithoutIdeiaInput = {
  */
 
 export type UserCountOutputType = {
-  Ideia: number
+  Idea: number
+  Vote: number
+  Comment: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  Ideia?: boolean | UserCountOutputTypeCountIdeiaArgs
+  Idea?: boolean | UserCountOutputTypeCountIdeaArgs
+  Vote?: boolean | UserCountOutputTypeCountVoteArgs
+  Comment?: boolean | UserCountOutputTypeCountCommentArgs
 }
 
 /**
@@ -442,8 +616,22 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountIdeiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type UserCountOutputTypeCountIdeaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.IdeaWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountVoteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.VoteWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCommentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CommentWhereInput
 }
 
 
@@ -454,7 +642,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   password?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  Ideia?: boolean | Prisma.User$IdeiaArgs<ExtArgs>
+  Idea?: boolean | Prisma.User$IdeaArgs<ExtArgs>
+  Vote?: boolean | Prisma.User$VoteArgs<ExtArgs>
+  Comment?: boolean | Prisma.User$CommentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -487,7 +677,9 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  Ideia?: boolean | Prisma.User$IdeiaArgs<ExtArgs>
+  Idea?: boolean | Prisma.User$IdeaArgs<ExtArgs>
+  Vote?: boolean | Prisma.User$VoteArgs<ExtArgs>
+  Comment?: boolean | Prisma.User$CommentArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -496,7 +688,9 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    Ideia: Prisma.$IdeaPayload<ExtArgs>[]
+    Idea: Prisma.$IdeaPayload<ExtArgs>[]
+    Vote: Prisma.$VotePayload<ExtArgs>[]
+    Comment: Prisma.$CommentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -899,7 +1093,9 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  Ideia<T extends Prisma.User$IdeiaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$IdeiaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdeaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Idea<T extends Prisma.User$IdeaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$IdeaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$IdeaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Vote<T extends Prisma.User$VoteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$VoteArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  Comment<T extends Prisma.User$CommentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$CommentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1321,9 +1517,9 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User.Ideia
+ * User.Idea
  */
-export type User$IdeiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type User$IdeaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Idea
    */
@@ -1342,6 +1538,54 @@ export type User$IdeiaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.IdeaScalarFieldEnum | Prisma.IdeaScalarFieldEnum[]
+}
+
+/**
+ * User.Vote
+ */
+export type User$VoteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Vote
+   */
+  select?: Prisma.VoteSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Vote
+   */
+  omit?: Prisma.VoteOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.VoteInclude<ExtArgs> | null
+  where?: Prisma.VoteWhereInput
+  orderBy?: Prisma.VoteOrderByWithRelationInput | Prisma.VoteOrderByWithRelationInput[]
+  cursor?: Prisma.VoteWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.VoteScalarFieldEnum | Prisma.VoteScalarFieldEnum[]
+}
+
+/**
+ * User.Comment
+ */
+export type User$CommentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Comment
+   */
+  select?: Prisma.CommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Comment
+   */
+  omit?: Prisma.CommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CommentInclude<ExtArgs> | null
+  where?: Prisma.CommentWhereInput
+  orderBy?: Prisma.CommentOrderByWithRelationInput | Prisma.CommentOrderByWithRelationInput[]
+  cursor?: Prisma.CommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CommentScalarFieldEnum | Prisma.CommentScalarFieldEnum[]
 }
 
 /**

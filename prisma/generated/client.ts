@@ -53,3 +53,13 @@ export type User = Prisma.UserModel
  * 
  */
 export type Idea = Prisma.IdeaModel
+/**
+ * Model Vote
+ * 
+ */
+export type Vote = Prisma.VoteModel
+/**
+ * Model Comment
+ * 
+ */
+export type Comment = Prisma.CommentModel
