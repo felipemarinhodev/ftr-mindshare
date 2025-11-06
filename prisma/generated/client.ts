@@ -48,3 +48,8 @@ path.join(process.cwd(), "prisma/generated/libquery_engine-darwin-arm64.dylib.no
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Idea
+ * 
+ */
+export type Idea = Prisma.IdeaModel
