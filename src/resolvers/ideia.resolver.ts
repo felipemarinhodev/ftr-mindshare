@@ -2,6 +2,7 @@ import {
   Arg,
   FieldResolver,
   Mutation,
+  Query,
   Resolver,
   Root,
   UseMiddleware,
@@ -35,6 +36,11 @@ export class IdeaResolver {
     @Arg("id", () => String) id: string
   ): Promise<IdeaModel> {
     return this.ideaService.updateIdea(id, data);
+  }
+
+  @Query(() => [IdeaModel])
+  async listIdeas(): Promise<IdeaModel[]> {
+    return this.ideaService.listIdeas();
   }
 
   @FieldResolver(() => UserModel)
