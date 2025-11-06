@@ -1,5 +1,5 @@
 import { prismaClient } from "../../prisma/prisma";
-import { CreateIdeaInput } from "../dtos/input/ideia.input";
+import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input/ideia.input";
 
 export class IdeaService {
   async createIdea({ title, description }: CreateIdeaInput, authorId: string) {
@@ -7,8 +7,22 @@ export class IdeaService {
       data: {
         title,
         description,
-        authorId
-      }
-    })
+        authorId,
+      },
+    });
+  }
+
+  async updateIdea(id: string, data: UpdateIdeaInput) {
+    const idea = await prismaClient.idea.findUnique({ where: { id } });
+
+    if (!idea) throw new Error("Idea not found");
+
+    return await prismaClient.idea.update({
+      where: { id },
+      data: {
+        title: data.title ?? idea.title,
+        description: data.description ?? idea.description,
+      },
+    });
   }
 }
