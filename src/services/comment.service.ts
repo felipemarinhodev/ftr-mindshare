@@ -19,4 +19,11 @@ export class CommentService {
       },
     });
   }
+
+  async listByIdea(ideaId: string) {
+    const result = await prismaClient.comment.findMany({
+      where: { ideaId },
+    });
+    return result;
+  }
 }
