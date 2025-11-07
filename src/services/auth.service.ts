@@ -9,7 +9,6 @@ export class AuthService {
     const existingUser = await prismaClient.user.findUnique({
       where: { email },
     });
-    console.log(existingUser);
     if (!existingUser) {
       throw new Error("User does not exist.");
     }
@@ -26,7 +25,6 @@ export class AuthService {
     const existingUser = await prismaClient.user.findUnique({
       where: { email },
     });
-    console.log(existingUser);
     if (existingUser) {
       throw new Error("User with this email already exists.");
     }
