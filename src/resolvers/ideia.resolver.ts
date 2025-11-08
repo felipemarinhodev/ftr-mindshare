@@ -12,7 +12,7 @@ import { IdeaModel } from "../models/idea.model";
 import { IdeaService } from "../services/idea.service";
 import { GqlUser } from "../graphql/decorators/user.decorator";
 import { User } from "../../prisma/generated/client";
-import { isAuth } from "../middlewares/auth.middleware";
+import { isAuth } from "../middlewares";
 import { UserModel } from "../models/user.model";
 import { UserService } from "../services/user.service";
 import { CommentModel } from "../models/comment.model";
