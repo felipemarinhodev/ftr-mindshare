@@ -1,6 +1,5 @@
 import { Field, GraphQLISODateTime, ID, ObjectType } from "type-graphql";
-import { UserModel } from "./user.model";
-import { IdeaModel } from "./idea.model";
+import { IdeaModel, UserModel } from "./";
 
 @ObjectType()
 export class CommentModel {

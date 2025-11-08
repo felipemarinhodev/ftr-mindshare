@@ -1,5 +1,5 @@
 import { Field, ObjectType } from "type-graphql";
-import { UserModel } from "../../models/user.model";
+import { UserModel } from "../../models";
 
 @ObjectType()
 export class RegisterOutput {

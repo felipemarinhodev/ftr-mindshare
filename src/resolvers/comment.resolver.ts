@@ -2,12 +2,10 @@ import { Arg, FieldResolver, Mutation, Resolver, Root } from "type-graphql";
 import { User } from "../../prisma/generated/client";
 import { CreateCommentInput } from "../dtos/input";
 import { GqlUser } from "../graphql/decorators/user.decorator";
-import { IdeaModel } from "../models/idea.model";
-import { UserModel } from "../models/user.model";
+import { CommentModel, IdeaModel, UserModel } from "../models";
 import { CommentService } from "../services/comment.service";
 import { IdeaService } from "../services/idea.service";
 import { UserService } from "../services/user.service";
-import { CommentModel } from "./../models/comment.model";
 
 @Resolver(() => CommentModel)
 export class CommentResolver {

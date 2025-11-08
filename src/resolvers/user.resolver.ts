@@ -1,5 +1,5 @@
 import { Arg, Mutation, Query, Resolver, UseMiddleware } from "type-graphql";
-import { UserModel } from "../models/user.model";
+import { UserModel } from "../models";
 import { UserService } from "../services/user.service";
 import { isAuth } from "../middlewares";
 import { CreateUserInput } from "../dtos/input";
