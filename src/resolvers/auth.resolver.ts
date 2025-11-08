@@ -1,6 +1,6 @@
 import { Arg, Mutation, Resolver } from "type-graphql";
 import { LoginInput, RegisterInput } from "../dtos/input";
-import { LoginOutput, RegisterOutput } from "../dtos/output/auth.output";
+import { LoginOutput, RegisterOutput } from "../dtos/output";
 import { AuthService } from "../services/auth.service";
 
 @Resolver()
