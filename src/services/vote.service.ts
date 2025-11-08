@@ -38,4 +38,12 @@ export class VoteService {
     });
     return result;
   }
+
+  async countVotes(ideaId: string) {
+    const count = await prismaClient.vote.count({
+      where: { ideaId },
+    });
+    return count;
+  }
 }
+

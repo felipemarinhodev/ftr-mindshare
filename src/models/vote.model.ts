@@ -10,6 +10,9 @@ export class VoteModel {
   @Field(() => String)
   userId!: string;
 
+  @Field(() => Number, { nullable: true })
+  countVotes?: number;
+
   @Field(() => String)
   ideaId!: string;
 
