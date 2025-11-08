@@ -11,7 +11,7 @@ export class UserResolver {
 
   @Query(() => UserModel)
   async getUser(@Arg("id", () => String) id: string): Promise<UserModel> {
-    return await this.userService.findUser(id);
+    return await this.userService.findById(id);
   }
 
   @Mutation(() => UserModel)

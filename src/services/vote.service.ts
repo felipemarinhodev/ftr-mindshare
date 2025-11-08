@@ -31,4 +31,11 @@ export class VoteService {
       return true;
     }
   }
+
+  async listByIdea(ideaId: string) {
+    const result = await prismaClient.vote.findMany({
+      where: { ideaId },
+    });
+    return result;
+  }
 }

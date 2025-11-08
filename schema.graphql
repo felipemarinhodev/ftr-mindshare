@@ -101,8 +101,8 @@ type UserModel {
 type VoteModel {
   createdAt: DateTimeISO!
   id: ID!
-  idea: IdeaModel!
+  idea: IdeaModel
   ideaId: String!
-  user: UserModel!
+  user: UserModel
   userId: String!
 }

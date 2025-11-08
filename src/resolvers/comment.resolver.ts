@@ -30,6 +30,6 @@ export class CommentResolver {
   }
   @FieldResolver(() => UserModel)
   async author(@Root() comment: CommentModel): Promise<UserModel> {
-    return this.userService.findUser(comment.authorId);
+    return this.userService.findById(comment.authorId);
   }
 }
