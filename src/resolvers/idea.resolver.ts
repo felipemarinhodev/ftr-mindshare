@@ -8,14 +8,16 @@ import {
   UseMiddleware,
 } from "type-graphql";
 import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input";
-import { IdeaService } from "../services/idea.service";
 import { GqlUser } from "../graphql/decorators/user.decorator";
 import { User } from "../../prisma/generated/client";
 import { isAuth } from "../middlewares";
-import { UserService } from "../services/user.service";
 import { CommentModel, IdeaModel, UserModel, VoteModel } from "../models";
-import { CommentService } from "../services/comment.service";
-import { VoteService } from "../services/vote.service";
+import {
+  CommentService,
+  IdeaService,
+  UserService,
+  VoteService,
+} from "../services";
 
 @Resolver(() => IdeaModel)
 @UseMiddleware(isAuth)

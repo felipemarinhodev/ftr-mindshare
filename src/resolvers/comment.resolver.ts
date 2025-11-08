@@ -3,9 +3,7 @@ import { User } from "../../prisma/generated/client";
 import { CreateCommentInput } from "../dtos/input";
 import { GqlUser } from "../graphql/decorators/user.decorator";
 import { CommentModel, IdeaModel, UserModel } from "../models";
-import { CommentService } from "../services/comment.service";
-import { IdeaService } from "../services/idea.service";
-import { UserService } from "../services/user.service";
+import { CommentService, IdeaService, UserService } from "../services";
 
 @Resolver(() => CommentModel)
 export class CommentResolver {
