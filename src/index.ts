@@ -5,11 +5,13 @@ import express from "express";
 import "reflect-metadata";
 import { buildSchema } from "type-graphql";
 import { buildContext } from "./graphql/context";
-import { AuthResolver } from "./resolvers/auth.resolver";
-import { UserResolver } from "./resolvers/user.resolver";
-import { IdeaResolver } from "./resolvers/ideia.resolver";
-import { CommentResolver } from "./resolvers/comment.resolver";
-import { VoteResolver } from "./resolvers/vote.resolver";
+import {
+  AuthResolver,
+  CommentResolver,
+  IdeaResolver,
+  UserResolver,
+  VoteResolver,
+} from "./resolvers";
 
 async function bootstrap() {
   const app = express();
@@ -17,9 +19,9 @@ async function bootstrap() {
   const schema = await buildSchema({
     resolvers: [
       AuthResolver,
-      UserResolver,
-      IdeaResolver,
       CommentResolver,
+      IdeaResolver,
+      UserResolver,
       VoteResolver,
     ],
     validate: false,
