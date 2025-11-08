@@ -1,6 +1,6 @@
 import { Arg, FieldResolver, Mutation, Resolver, Root } from "type-graphql";
 import { User } from "../../prisma/generated/client";
-import { GqlUser } from "../graphql/decorators/user.decorator";
+import { GqlUser } from "../graphql/decorators";
 import { IdeaModel, UserModel, VoteModel } from "../models";
 import { IdeaService, UserService, VoteService } from "../services";
 

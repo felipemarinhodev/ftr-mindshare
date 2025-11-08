@@ -8,7 +8,7 @@ import {
   UseMiddleware,
 } from "type-graphql";
 import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input";
-import { GqlUser } from "../graphql/decorators/user.decorator";
+import { GqlUser } from "../graphql/decorators";
 import { User } from "../../prisma/generated/client";
 import { isAuth } from "../middlewares";
 import { CommentModel, IdeaModel, UserModel, VoteModel } from "../models";
