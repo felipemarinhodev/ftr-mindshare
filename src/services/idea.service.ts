@@ -1,5 +1,5 @@
 import { prismaClient } from "../../prisma/prisma";
-import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input/ideia.input";
+import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input";
 
 export class IdeaService {
   async createIdea({ title, description }: CreateIdeaInput, authorId: string) {

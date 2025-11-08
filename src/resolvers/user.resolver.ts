@@ -2,7 +2,7 @@ import { Arg, Mutation, Query, Resolver, UseMiddleware } from "type-graphql";
 import { UserModel } from "../models/user.model";
 import { UserService } from "../services/user.service";
 import { isAuth } from "../middlewares/auth.middleware";
-import { CreateUserInput } from "../dtos/input/user.input";
+import { CreateUserInput } from "../dtos/input";
 
 @Resolver(() => UserModel)
 @UseMiddleware(isAuth)

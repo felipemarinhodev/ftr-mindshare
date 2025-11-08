@@ -1,6 +1,6 @@
 import { User } from "../../prisma/generated/client";
 import { prismaClient } from "../../prisma/prisma";
-import { LoginInput, RegisterInput } from "../dtos/input/auth.input";
+import { LoginInput, RegisterInput } from "../dtos/input";
 import { comparePassword, hashPassword } from "../utils/hash";
 import { signJwt } from "../utils/jwt";
 

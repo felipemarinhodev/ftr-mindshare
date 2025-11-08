@@ -1,5 +1,5 @@
 import { prismaClient } from "../../prisma/prisma";
-import { CreateCommentInput } from "../dtos/input/comment.input";
+import { CreateCommentInput } from "../dtos/input";
 
 export class CommentService {
   async create(ideaId: string, authorId: string, data: CreateCommentInput) {

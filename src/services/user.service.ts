@@ -1,6 +1,6 @@
 import { prismaClient } from "../../prisma/prisma";
 import { User } from "../../prisma/generated/client";
-import { CreateUserInput } from "../dtos/input/user.input";
+import { CreateUserInput } from "../dtos/input";
 
 export class UserService {
   async createUser({ name, email }: CreateUserInput): Promise<User> {

@@ -7,7 +7,7 @@ import {
   Root,
   UseMiddleware,
 } from "type-graphql";
-import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input/ideia.input";
+import { CreateIdeaInput, UpdateIdeaInput } from "../dtos/input";
 import { IdeaModel } from "../models/idea.model";
 import { IdeaService } from "../services/idea.service";
 import { GqlUser } from "../graphql/decorators/user.decorator";
